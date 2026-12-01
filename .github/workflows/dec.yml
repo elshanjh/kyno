@@ -12,10 +12,19 @@ jobs:
       - run: pip install pillow
       - run: |
           python3 - <<'PY'
-          import json, urllib.parse, urllib.request, io
+          import json, urllib.parse, urllib.request, urllib.error, io
           from PIL import Image, ImageOps, ImageDraw
-          UA={"User-Agent":"KYNO newsletter bot"}
-          def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
+          import time
+          UA={"User-Agent":"KYNO-newsletter/1.0 (https://www.kyno.az; info@kyno.az)"}
+          def get(u):
+              for a in range(6):
+                  try:
+                      time.sleep(1.2)
+                      return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read()
+                  except urllib.error.HTTPError as e:
+                      if e.code==429: time.sleep(10*(a+1)); continue
+                      raise
+              raise RuntimeError("rate limited")
           def q(lang,**kw):
               kw["format"]="json"; return json.loads(get("https://%s.wikipedia.org/w/api.php?"%lang+urllib.parse.urlencode(kw)))
           def c(**kw):
@@ -50,7 +59,7 @@ jobs:
           for x in c(action="query",list="search",srsearch="Michael Caine",srnamespace=6,srlimit=30)["query"]["search"]:
               if x["title"] not in seen and "caine" in x["title"].lower() and x["title"].lower().endswith((".jpg",".jpeg",".png")): seen.append(x["title"])
           ims=[]
-          for t in seen[:36]:
+          for t in seen[:24]:
               try:
                   ii=list(c(action="query",titles=t,prop="imageinfo",iiprop="url|size|extmetadata",iiurlwidth=500)["query"]["pages"].values())[0]["imageinfo"][0]
                   lic=ii.get("extmetadata",{}).get("LicenseShortName",{}).get("value","?")

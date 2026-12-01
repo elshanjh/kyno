@@ -1,0 +1,6 @@
+WIKI The Man Who Sleeps (French: Un homme qui dort) is a 1974 French drama film directed by Bernard Queysanne and Georges Perec, based on Perec's 1967 novel A Man Asleep. The story centers on an unnamed university student, referred to as "you" by the narrator, as he suddenly quits attending school, cuts off his friends, and attempts to lead a fully automaton-like life devoid of human interaction. His inner thoughts are narrated in the form of an unwritten diary by Ludmila Mikaël in the original French version, and Shelley Duvall in English. A sense of paranoia and claustrophobia develops until he ultimately determines that, no matter what he does, life is futile. As a result, he dismisses isolation as a radical practice, and returns to normal life. The film is the directorial debut of both Bernard Queysanne and Georges Perec. The film's script is borrowed completely from the text of the novel
+POSTER en:The Man Who Sleeps Hommequidort.jpg
+LB the-man-who-sleeps -> The Man Who Sleeps (1974) dir=['Bernard Queysanne']
+LB a-man-asleep err HTTP Error 404: Not Found
+LB un-homme-qui-dort-1974 err HTTP Error 404: Not Found
+LB the-man-who-sleeps-1974 err HTTP Error 404: Not Found

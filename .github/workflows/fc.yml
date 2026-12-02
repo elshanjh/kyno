@@ -1,0 +1,44 @@
+name: Face and Cherry posters
+on:
+  push:
+    paths: [".github/workflows/fc.yml"]
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.error, io, re, time
+          from PIL import Image
+          BUA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36"}
+          def get(u):
+              for a in range(6):
+                  try:
+                      time.sleep(1.2); return urllib.request.urlopen(urllib.request.Request(u,headers=BUA),timeout=40).read()
+                  except urllib.error.HTTPError as e:
+                      if e.code==429: time.sleep(10*(a+1)); continue
+                      raise
+          out=[]
+          for slug,name in [("a-face-in-the-crowd","a-face-in-the-crowd"),("taste-of-cherry","taste-of-cherry")]:
+              try:
+                  h=get("https://letterboxd.com/film/%s/"%slug).decode("utf8","ignore")
+                  t=re.search(r'<meta property="og:title" content="([^"]+)"',h)
+                  ld=re.search(r'<script type="application/ld\+json">\s*(?:/\*.*?\*/)?\s*(\{.*?\})\s*(?:/\*.*?\*/)?\s*</script>',h,re.S)
+                  j=json.loads(ld.group(1)) if ld else {}
+                  out.append("LB %s -> %s dir=%s"%(slug,t.group(1) if t else "?",[d.get("name") for d in j.get("director",[])]))
+                  x=Image.open(io.BytesIO(get(j["image"]))).convert("RGB"); w,hh=x.size
+                  x.resize((400,round(hh*400/w)),Image.LANCZOS).save("assets/img/news/posters/%s.jpg"%name,quality=85,optimize=True,progressive=True); out.append("POSTER %s %dx%d"%(name,w,hh))
+              except Exception as e: out.append("LB %s err %s"%(slug,e))
+          open("fc-report.txt","w").write("\n".join(out)+"\n")
+          PY
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q .github/workflows/fc.yml
+          git add -A assets/img/news fc-report.txt
+          git commit -m "A Face in the Crowd and Taste of Cherry posters"
+          git push

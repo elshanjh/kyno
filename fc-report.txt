@@ -1,4 +1,0 @@
-LB a-face-in-the-crowd -> A Face in the Crowd (1957) dir=['Elia Kazan']
-POSTER a-face-in-the-crowd 600x900
-LB taste-of-cherry -> Taste of Cherry (1997) dir=['Abbas Kiarostami']
-POSTER taste-of-cherry 600x900

@@ -1,0 +1,7 @@
+LB the-hateful-eight -> The Hateful Eight (2015) dir=['Quentin Tarantino'] rating=4.04
+LB anatomy-of-a-fall -> Anatomy of a Fall (2023) dir=['Justine Triet'] rating=4.12
+LB fargo -> Fargo (1996) dir=['Joel Coen'] rating=4.12
+LB society-of-the-snow -> Society of the Snow (2023) dir=['J. A. Bayona'] rating=4.16
+LB im-thinking-of-ending-things -> I&#039;m Thinking of Ending Things (2020) dir=['Charlie Kaufman'] rating=3.45
+C snowsrc/c01.jpg File:Nanook of the North (1922) - 2.jpg 712x549 [Public domain]
+C snowsrc/c02.jpg File:Nanook of the north.jpg 1028x1532 [Public domain]
